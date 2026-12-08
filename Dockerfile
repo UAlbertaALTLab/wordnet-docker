@@ -9,7 +9,7 @@ RUN PIPENV_VENV_IN_PROJECT=1 pipenv install --deploy --dev
 
 RUN apt-get update -qq && apt-get -y install curl unzip
 RUN mkdir /app/nltk_data
-RUN curl https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet31.zip -o nltk_data/wordnet31.zip
+RUN curl https://raw.githubusercontent.com/nltk/nltk_data/refs/heads/gh-pages/packages/corpora/wordnet31.zip -o nltk_data/wordnet31.zip
 RUN mkdir -p -v /app/nltk_data/corpora/
 RUN unzip nltk_data/wordnet31.zip -d /app/nltk_data/corpora/
 RUN mv -v /app/nltk_data/corpora/wordnet31 /app/nltk_data/corpora/wordnet
