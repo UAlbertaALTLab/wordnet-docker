@@ -1,6 +1,6 @@
 # Based on the process to make speech-db
 
-FROM python:3.10 AS builder
+FROM python:3.12 AS builder
 ENV PYTHONUNBUFFERED 1
 WORKDIR /app
 COPY Pipfile Pipfile.lock ./
@@ -14,7 +14,7 @@ RUN mkdir -p -v /app/nltk_data/corpora/
 RUN unzip nltk_data/wordnet31.zip -d /app/nltk_data/corpora/
 RUN mv -v /app/nltk_data/corpora/wordnet31 /app/nltk_data/corpora/wordnet
 
-FROM python:3.10
+FROM python:3.12
 ARG UID_GID=60005
 ARG WSGI_USER=wordnet
 RUN groupadd --system --gid ${UID_GID} ${WSGI_USER} \
